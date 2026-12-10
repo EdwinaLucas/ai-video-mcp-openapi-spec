@@ -1,0 +1,12 @@
+{
+  "name": "ai-video-mcp-openapi-spec",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenAPI 3.1 specification and zero-dependency Node.js, Python, and curl MCP discovery clients for Free Image to Video.",
+  "homepage": "https://freeimagetovideo.ai/",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

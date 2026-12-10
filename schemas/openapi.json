@@ -1,0 +1,92 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Free Image to Video — MCP & Discovery Specification",
+    "version": "1.0.0",
+    "description": "Free image to video AI with no daily cap: start with no sign-up, keep going on a free account. Every video comes with sound and no watermark. Machine-readable OpenAPI 3.1 description of the public MCP Server Card, Streamable HTTP JSON-RPC 2.0 endpoint, and llms.txt catalog.",
+    "contact": {
+      "name": "Free Image to Video",
+      "url": "https://freeimagetovideo.ai/",
+      "email": "support@freeimagetovideo.ai"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://freeimagetovideo.ai",
+      "description": "Production"
+    }
+  ],
+  "paths": {
+    "/.well-known/mcp/server-card.json": {
+      "get": {
+        "operationId": "getMcpServerCard",
+        "summary": "Fetch MCP Server Card metadata",
+        "responses": {
+          "200": {
+            "description": "MCP Server Card JSON document"
+          }
+        }
+      }
+    },
+    "/api/mcp": {
+      "post": {
+        "operationId": "callMcpJsonRpc",
+        "summary": "Invoke Streamable HTTP JSON-RPC 2.0 MCP endpoint (tools/list or tools/call)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "id",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "tools/list",
+                      "tools/call"
+                    ]
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response"
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsTxt",
+        "summary": "Fetch concise machine-readable catalog for AI agents",
+        "responses": {
+          "200": {
+            "description": "Plain text llms.txt index"
+          }
+        }
+      }
+    }
+  }
+}
